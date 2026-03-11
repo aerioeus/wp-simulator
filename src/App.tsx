@@ -37,22 +37,25 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-100" style={{ fontFamily: "'Inter', sans-serif" }}>
-      <div className="flex max-w-[1400px] mx-auto">
+      {/* Full-width top header bar */}
+      <Header
+        selectedLocation={selectedLocation}
+        onLocationChange={loadLocation}
+        onCsvUpload={handleCsvUpload}
+        onCalculate={simulate}
+        statusText={status.text}
+        statusSub={status.sub}
+        statusColor={status.color}
+        selectedYear={selectedYear}
+        onYearChange={handleYearChange}
+        availableYears={availableYears}
+        showYearSelector={showYearSelector}
+      />
+
+      {/* Sidebar + Main Content */}
+      <div className="flex max-w-[1500px] mx-auto">
         {/* Left Sidebar — Inputs */}
-        <aside className="w-[220px] min-w-[220px] p-3 space-y-0 overflow-y-auto max-h-screen sticky top-0">
-          <Header
-            selectedLocation={selectedLocation}
-            onLocationChange={loadLocation}
-            onCsvUpload={handleCsvUpload}
-            onCalculate={simulate}
-            statusText={status.text}
-            statusSub={status.sub}
-            statusColor={status.color}
-            selectedYear={selectedYear}
-            onYearChange={handleYearChange}
-            availableYears={availableYears}
-            showYearSelector={showYearSelector}
-          />
+        <aside className="w-[220px] min-w-[220px] p-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 48px)' }}>
           <BuildingSection inputs={inputs} onChange={updateInput} />
           <PriceSection inputs={inputs} onChange={updateInput} />
           <HydraulicSection inputs={inputs} onChange={updateInput} />
