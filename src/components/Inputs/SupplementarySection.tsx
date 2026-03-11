@@ -9,7 +9,7 @@ interface Props {
 
 export default function SupplementarySection({ inputs, onChange }: Props) {
   return (
-    <SectionCard title="Zusatzheizung">
+    <SectionCard title="Zusatzheizung" variant="bordered">
       <InputField
         label="Heizstab Limit (kW)"
         value={inputs.heizstabMax}

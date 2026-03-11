@@ -15,12 +15,12 @@ export default function InputField({ label, value, onChange, type = 'number', to
   const [showTooltip, setShowTooltip] = useState(false)
 
   return (
-    <div className="mb-2">
-      <label className="block text-xs text-gray-600 mb-0.5 flex items-center gap-1">
+    <div className="mb-3">
+      <label className="block text-[13px] text-gray-700 mb-1 flex items-center gap-1">
         {label}
         {tooltip && (
           <span
-            className="relative inline-flex items-center justify-center w-4 h-4 text-[10px] bg-gray-200 text-gray-600 rounded-full cursor-help"
+            className="relative inline-flex items-center justify-center w-4 h-4 text-[10px] bg-gray-300 text-gray-600 rounded-full cursor-help flex-shrink-0"
             onMouseEnter={() => setShowTooltip(true)}
             onMouseLeave={() => setShowTooltip(false)}
           >
@@ -41,7 +41,7 @@ export default function InputField({ label, value, onChange, type = 'number', to
         min={min}
         max={max}
         step={step}
-        className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+        className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white"
       />
     </div>
   )

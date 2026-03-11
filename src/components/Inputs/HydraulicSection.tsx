@@ -10,7 +10,7 @@ interface Props {
 export default function HydraulicSection({ inputs, onChange }: Props) {
   return (
     <SectionCard title="Hydraulik (Vorlauf)">
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         <InputField
           label="Vorlauftemperatur Max"
           value={inputs.vlMax}

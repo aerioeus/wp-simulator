@@ -53,9 +53,9 @@ function App() {
       />
 
       {/* Sidebar + Main Content */}
-      <div className="flex max-w-[1500px] mx-auto">
-        {/* Left Sidebar — Inputs */}
-        <aside className="w-[220px] min-w-[220px] p-3 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 48px)' }}>
+      <div className="flex">
+        {/* Left Sidebar — Inputs (scrollable, responsive width) */}
+        <aside className="w-[260px] min-w-[220px] max-w-[300px] p-4 overflow-y-auto sticky top-[48px] border-r border-gray-200 bg-white" style={{ height: 'calc(100vh - 48px)' }}>
           <BuildingSection inputs={inputs} onChange={updateInput} />
           <PriceSection inputs={inputs} onChange={updateInput} />
           <HydraulicSection inputs={inputs} onChange={updateInput} />

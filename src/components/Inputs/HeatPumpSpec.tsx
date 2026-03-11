@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { SimulationInputs } from '../../simulation/types'
 import { WP_PRESETS, PRESET_OPTIONS } from '../../simulation/presets'
-import SectionCard from './SectionCard'
 
 interface Props {
   inputs: SimulationInputs
@@ -10,6 +9,9 @@ interface Props {
 
 export default function HeatPumpSpec({ inputs, onChange }: Props) {
   const [selectedPreset, setSelectedPreset] = useState('wolf_cha07')
+  const [showTooltipMax, setShowTooltipMax] = useState(false)
+  const [showTooltipMin, setShowTooltipMin] = useState(false)
+  const [showTooltipCop, setShowTooltipCop] = useState(false)
 
   const applyPreset = (val: string) => {
     setSelectedPreset(val)
@@ -22,14 +24,34 @@ export default function HeatPumpSpec({ inputs, onChange }: Props) {
     }
   }
 
+  const TooltipIcon = ({ show, onEnter, onLeave, tip }: { show: boolean; onEnter: () => void; onLeave: () => void; tip: string }) => (
+    <span
+      className="relative inline-flex items-center justify-center w-4 h-4 text-[10px] bg-gray-300 text-gray-600 rounded-full cursor-help flex-shrink-0"
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+    >
+      ?
+      {show && (
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-[220px] bg-gray-800 text-white text-[11px] leading-snug p-2 rounded shadow-lg z-50">
+          {tip}
+          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800" />
+        </div>
+      )}
+    </span>
+  )
+
   return (
-    <SectionCard title="WP Kennfeld">
+    <div className="mb-5">
+      <h3 className="text-base font-bold text-gray-800 mb-3">WP Kennfeld</h3>
+
       <div className="mb-3">
-        <label className="block text-xs text-gray-600 mb-0.5">Modell Vorlage</label>
+        <div className="text-xs text-green-600 font-medium mb-1 flex items-center gap-1">
+          <span>&#x1F4CB;</span> Modell Vorlage
+        </div>
         <select
           value={selectedPreset}
           onChange={e => applyPreset(e.target.value)}
-          className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
         >
           {PRESET_OPTIONS.map(opt => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -37,38 +59,46 @@ export default function HeatPumpSpec({ inputs, onChange }: Props) {
         </select>
       </div>
 
-      <div className="mb-2">
-        <label className="block text-xs text-gray-600 mb-0.5">Max Leistung (kW) — Format: Temp, Wert</label>
+      <p className="text-[11px] text-gray-400 mb-3">Format: Temp,Wert (Neue Zeile für neuen Punkt)</p>
+
+      <div className="mb-3">
+        <label className="block text-[13px] font-semibold text-gray-700 mb-1 flex items-center gap-1">
+          Max Leistung (kW)
+          <TooltipIcon show={showTooltipMax} onEnter={() => setShowTooltipMax(true)} onLeave={() => setShowTooltipMax(false)} tip="Maximale thermische Leistung bei verschiedenen Außentemperaturen." />
+        </label>
         <textarea
           value={inputs.rawPMax}
           onChange={e => { onChange('rawPMax', e.target.value); setSelectedPreset('custom') }}
           rows={3}
-          placeholder={"-7, 6.8\n2, 7.0\n7, 7.0"}
-          className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
         />
       </div>
 
-      <div className="mb-2">
-        <label className="block text-xs text-gray-600 mb-0.5">Min Leistung (kW) — Optional</label>
+      <div className="mb-3">
+        <label className="block text-[13px] font-semibold text-gray-700 mb-1 flex items-center gap-1">
+          Min Leistung (kW)
+          <TooltipIcon show={showTooltipMin} onEnter={() => setShowTooltipMin(true)} onLeave={() => setShowTooltipMin(false)} tip="Minimale Modulationsleistung. Wichtig für Taktungsberechnung." />
+        </label>
         <textarea
           value={inputs.rawPMin}
           onChange={e => { onChange('rawPMin', e.target.value); setSelectedPreset('custom') }}
           rows={3}
-          placeholder="Optional"
-          className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
         />
       </div>
 
-      <div className="mb-2">
-        <label className="block text-xs text-gray-600 mb-0.5">COP Kennfeld (VL, AT, COP)</label>
+      <div className="mb-3">
+        <label className="block text-[13px] font-semibold text-gray-700 mb-1 flex items-center gap-1">
+          COP Kennfeld (VL, AT, COP)
+          <TooltipIcon show={showTooltipCop} onEnter={() => setShowTooltipCop(true)} onLeave={() => setShowTooltipCop(false)} tip="Leistungszahl bei verschiedenen Vorlauf- und Außentemperaturen." />
+        </label>
         <textarea
           value={inputs.rawCopData}
           onChange={e => { onChange('rawCopData', e.target.value); setSelectedPreset('custom') }}
-          rows={5}
-          placeholder={"35, -7, 2.80\n35, 2, 3.41\n35, 7, 4.55\n55, -7, 2.13"}
-          className="w-full px-2 py-1 text-sm border border-gray-300 rounded-md font-mono focus:outline-none focus:ring-1 focus:ring-blue-500"
+          rows={6}
+          className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
         />
       </div>
-    </SectionCard>
+    </div>
   )
 }

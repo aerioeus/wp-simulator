@@ -9,7 +9,7 @@ interface Props {
 
 export default function PriceSection({ inputs, onChange }: Props) {
   return (
-    <SectionCard title="Preise & Vergleich">
+    <SectionCard title="Preise & Vergleich" variant="bordered">
       <InputField
         label="Strompreis (€/kWh)"
         value={inputs.preisStrom}
@@ -22,6 +22,7 @@ export default function PriceSection({ inputs, onChange }: Props) {
         value={inputs.preisAlt}
         onChange={v => onChange('preisAlt', v as number)}
         step={0.01}
+        tooltip="Preis pro kWh für Gas oder Heizöl."
       />
     </SectionCard>
   )
