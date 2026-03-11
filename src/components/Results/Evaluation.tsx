@@ -52,8 +52,9 @@ export default function Evaluation({ agg }: Props) {
   const cStab = getStyles(stabColor)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-4 mb-4">
-      <h3 className="text-sm font-bold text-gray-800 mb-2">Analyse abgeschlossen</h3>
+    <div className="bg-white rounded-lg shadow-sm p-5 mb-4">
+      <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Gesamtfazit der Auslegung</div>
+      <h2 className="text-xl font-black text-gray-800 mb-3">Analyse abgeschlossen</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
         <div className={`${cJaz.bg} p-3 rounded border ${cJaz.border}`}>
           <p className={`font-bold ${cJaz.text} uppercase text-[10px] mb-1`}>Effizienz (JAZ)</p>

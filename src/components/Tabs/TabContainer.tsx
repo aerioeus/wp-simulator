@@ -14,8 +14,10 @@ export default function TabContainer({ tabs }: Props) {
   const [activeTab, setActiveTab] = useState(tabs[0]?.id || '')
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-4 mb-4">
-      <h2 className="text-lg font-bold text-gray-800 mb-3">3. Detail-Auswertungen</h2>
+    <div className="bg-white rounded-lg shadow-sm p-5 mb-4">
+      <h2 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+        <span className="text-blue-400">&#x1F4C8;</span> 3. Detail-Auswertungen
+      </h2>
       <div className="flex flex-wrap gap-1 border-b border-gray-200 mb-4">
         {tabs.map(tab => (
           <button

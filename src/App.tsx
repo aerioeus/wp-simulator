@@ -36,101 +36,98 @@ function App() {
   } = useSimulation()
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4" style={{ fontFamily: "'Inter', sans-serif" }}>
-      <div className="max-w-7xl mx-auto">
-        <Header
-          selectedLocation={selectedLocation}
-          onLocationChange={loadLocation}
-          onCsvUpload={handleCsvUpload}
-          onCalculate={simulate}
-          statusText={status.text}
-          statusSub={status.sub}
-          statusColor={status.color}
-          selectedYear={selectedYear}
-          onYearChange={handleYearChange}
-          availableYears={availableYears}
-          showYearSelector={showYearSelector}
-        />
+    <div className="min-h-screen bg-gray-100" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <div className="flex max-w-[1400px] mx-auto">
+        {/* Left Sidebar — Inputs */}
+        <aside className="w-[220px] min-w-[220px] p-3 space-y-0 overflow-y-auto max-h-screen sticky top-0">
+          <Header
+            selectedLocation={selectedLocation}
+            onLocationChange={loadLocation}
+            onCsvUpload={handleCsvUpload}
+            onCalculate={simulate}
+            statusText={status.text}
+            statusSub={status.sub}
+            statusColor={status.color}
+            selectedYear={selectedYear}
+            onYearChange={handleYearChange}
+            availableYears={availableYears}
+            showYearSelector={showYearSelector}
+          />
+          <BuildingSection inputs={inputs} onChange={updateInput} />
+          <PriceSection inputs={inputs} onChange={updateInput} />
+          <HydraulicSection inputs={inputs} onChange={updateInput} />
+          <SupplementarySection inputs={inputs} onChange={updateInput} />
+          <NightSetback inputs={inputs} onChange={updateInput} />
+          <HeatPumpSpec inputs={inputs} onChange={updateInput} />
+        </aside>
 
-        {/* Input sections in 3-column grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          <div>
-            <BuildingSection inputs={inputs} onChange={updateInput} />
-            <PriceSection inputs={inputs} onChange={updateInput} />
-          </div>
-          <div>
-            <HydraulicSection inputs={inputs} onChange={updateInput} />
-            <SupplementarySection inputs={inputs} onChange={updateInput} />
-            <NightSetback inputs={inputs} onChange={updateInput} />
-          </div>
-          <div>
-            <HeatPumpSpec inputs={inputs} onChange={updateInput} />
-          </div>
-        </div>
+        {/* Main Content — Results */}
+        <main className="flex-1 p-4 min-w-0">
+          {results && (
+            <>
+              <Evaluation agg={results.aggregated} />
 
-        {/* Results */}
-        {results && (
-          <>
-            <DesignTest agg={results.aggregated} nat={inputs.nat} />
-            <DesignPlot results={results.results} wpData={results.wpData} heizstabMax={inputs.heizstabMax} />
+              <DesignTest agg={results.aggregated} nat={inputs.nat}>
+                <DesignPlot results={results.results} wpData={results.wpData} heizstabMax={inputs.heizstabMax} />
+              </DesignTest>
 
-            <AnnualResults agg={results.aggregated} />
-            <EfficiencyPlot results={results.results} wpData={results.wpData} />
+              <AnnualResults agg={results.aggregated} />
 
-            <Evaluation agg={results.aggregated} />
+              <EfficiencyPlot results={results.results} wpData={results.wpData} />
 
-            <TabContainer tabs={[
-              {
-                id: 'efficiency',
-                label: '1. Effizienz & Dauerlinie',
-                content: <DurationPlot results={results.results} />
-              },
-              {
-                id: 'verlauf',
-                label: '2. Verlauf & Taktung',
-                content: (
-                  <>
-                    <TemperaturePlot results={results.results} />
-                    <PowerPlot results={results.results} />
-                  </>
-                )
-              },
-              {
-                id: 'icing',
-                label: '3. Icing Map',
-                content: (
-                  <>
-                    <IcingMapPlot results={results.results} />
-                    <IcingZoomPlot results={results.results} />
-                  </>
-                )
-              },
-              {
-                id: 'monatlich',
-                label: '4. Monatsbilanz',
-                content: (
-                  <>
-                    <MonthlyTable monthly={results.monthly} />
-                    <MonthlyPlot monthly={results.monthly} />
-                  </>
-                )
-              },
-              {
-                id: 'kennlinien',
-                label: '5. Kennlinien Check',
-                content: (
-                  <>
-                    <CheckPowerPlot wpData={results.wpData} />
-                    <CheckCopPlot wpData={results.wpData} rawCopData={results.rawCopData} />
-                    <CheckEtaPlot wpData={results.wpData} rawCopData={results.rawCopData} />
-                  </>
-                )
-              }
-            ]} />
+              <TabContainer tabs={[
+                {
+                  id: 'efficiency',
+                  label: '1. Effizienz & Dauerlinie',
+                  content: <DurationPlot results={results.results} />
+                },
+                {
+                  id: 'verlauf',
+                  label: '2. Verlauf & Taktung',
+                  content: (
+                    <>
+                      <TemperaturePlot results={results.results} />
+                      <PowerPlot results={results.results} />
+                    </>
+                  )
+                },
+                {
+                  id: 'icing',
+                  label: '3. Icing Map',
+                  content: (
+                    <>
+                      <IcingMapPlot results={results.results} />
+                      <IcingZoomPlot results={results.results} />
+                    </>
+                  )
+                },
+                {
+                  id: 'monatlich',
+                  label: '4. Monatsbilanz',
+                  content: (
+                    <>
+                      <MonthlyTable monthly={results.monthly} />
+                      <MonthlyPlot monthly={results.monthly} />
+                    </>
+                  )
+                },
+                {
+                  id: 'kennlinien',
+                  label: '5. Kennlinien Check',
+                  content: (
+                    <>
+                      <CheckPowerPlot wpData={results.wpData} />
+                      <CheckCopPlot wpData={results.wpData} rawCopData={results.rawCopData} />
+                      <CheckEtaPlot wpData={results.wpData} rawCopData={results.rawCopData} />
+                    </>
+                  )
+                }
+              ]} />
 
-            <Disclaimer />
-          </>
-        )}
+              <Disclaimer />
+            </>
+          )}
+        </main>
       </div>
     </div>
   )
