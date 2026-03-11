@@ -16,11 +16,11 @@ export default function InputField({ label, value, onChange, type = 'number', to
 
   return (
     <div className="mb-3">
-      <label className="block text-[13px] text-gray-700 mb-1 flex items-center gap-1">
-        {label}
+      <label className="text-[13px] text-gray-700 mb-1 flex items-start gap-1">
+        <span className="break-words min-w-0">{label}</span>
         {tooltip && (
           <span
-            className="relative inline-flex items-center justify-center w-4 h-4 text-[10px] bg-gray-300 text-gray-600 rounded-full cursor-help flex-shrink-0"
+            className="relative inline-flex items-center justify-center w-4 h-4 text-[10px] bg-gray-300 text-gray-600 rounded-full cursor-help flex-shrink-0 mt-0.5"
             onMouseEnter={() => setShowTooltip(true)}
             onMouseLeave={() => setShowTooltip(false)}
           >

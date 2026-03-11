@@ -55,7 +55,7 @@ function App() {
       {/* Sidebar + Main Content */}
       <div className="flex">
         {/* Left Sidebar — Inputs (scrollable, responsive width) */}
-        <aside className="w-[260px] min-w-[220px] max-w-[300px] p-4 overflow-y-auto sticky top-[48px] border-r border-gray-200 bg-white" style={{ height: 'calc(100vh - 48px)' }}>
+        <aside className="w-[310px] min-w-[260px] max-w-[360px] p-4 overflow-y-auto sticky top-[48px] border-r border-gray-200 bg-white" style={{ height: 'calc(100vh - 48px)' }}>
           <BuildingSection inputs={inputs} onChange={updateInput} />
           <PriceSection inputs={inputs} onChange={updateInput} />
           <HydraulicSection inputs={inputs} onChange={updateInput} />
@@ -76,53 +76,84 @@ function App() {
 
               <AnnualResults agg={results.aggregated} />
 
-              <EfficiencyPlot results={results.results} wpData={results.wpData} />
-
               <TabContainer tabs={[
                 {
                   id: 'efficiency',
                   label: '1. Effizienz & Dauerlinie',
-                  content: <DurationPlot results={results.results} />
+                  content: (
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <h3 className="text-sm font-bold italic text-gray-800 mb-2">
+                          Grafik 2: Reale Jahressimulation für {selectedLocation} ({selectedYear})
+                        </h3>
+                        <EfficiencyPlot results={results.results} wpData={results.wpData} />
+                        <p className="text-xs text-gray-500 mt-2">
+                          Jeder Punkt ist eine Stunde des gewählten Jahres. Gelbe/Grüne Punkte sind sehr sparsam, dunkle Punkte verbrauchen mehr Strom.
+                        </p>
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <DurationPlot results={results.results} />
+                      </div>
+                    </div>
+                  )
                 },
                 {
                   id: 'verlauf',
                   label: '2. Verlauf & Taktung',
                   content: (
-                    <>
-                      <TemperaturePlot results={results.results} />
-                      <PowerPlot results={results.results} />
-                    </>
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <TemperaturePlot results={results.results} />
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <PowerPlot results={results.results} />
+                      </div>
+                    </div>
                   )
                 },
                 {
                   id: 'icing',
                   label: '3. Icing Map',
                   content: (
-                    <>
-                      <IcingMapPlot results={results.results} />
-                      <IcingZoomPlot results={results.results} />
-                    </>
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <IcingMapPlot results={results.results} />
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <IcingZoomPlot results={results.results} />
+                      </div>
+                    </div>
                   )
                 },
                 {
                   id: 'monatlich',
                   label: '4. Monatsbilanz',
                   content: (
-                    <>
-                      <MonthlyTable monthly={results.monthly} />
-                      <MonthlyPlot monthly={results.monthly} />
-                    </>
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <MonthlyTable monthly={results.monthly} />
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <MonthlyPlot monthly={results.monthly} />
+                      </div>
+                    </div>
                   )
                 },
                 {
                   id: 'kennlinien',
                   label: '5. Kennlinien Check',
                   content: (
-                    <>
-                      <CheckPowerPlot wpData={results.wpData} />
-                      <CheckCopPlot wpData={results.wpData} rawCopData={results.rawCopData} />
-                      <CheckEtaPlot wpData={results.wpData} rawCopData={results.rawCopData} />
-                    </>
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <CheckPowerPlot wpData={results.wpData} />
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <CheckCopPlot wpData={results.wpData} rawCopData={results.rawCopData} />
+                      </div>
+                      <div className="bg-white rounded-lg shadow-sm p-4">
+                        <CheckEtaPlot wpData={results.wpData} rawCopData={results.rawCopData} />
+                      </div>
+                    </div>
                   )
                 }
               ]} />

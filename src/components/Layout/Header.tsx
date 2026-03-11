@@ -81,7 +81,7 @@ export default function Header({
         <input ref={fileRef} type="file" accept=".csv" onChange={handleFile} className="hidden" />
         <button
           onClick={() => fileRef.current?.click()}
-          className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-600 hover:text-gray-800 hover:bg-gray-50 rounded"
+          className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-blue-600 border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded"
           title="CSV-Datei hochladen"
         >
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,7 +92,7 @@ export default function Header({
 
         <button
           onClick={onCalculate}
-          className="px-5 py-2 text-sm bg-gray-800 text-white rounded font-bold hover:bg-gray-900 whitespace-nowrap"
+          className="px-5 py-2 text-sm bg-red-600 text-white rounded font-bold hover:bg-red-700 whitespace-nowrap"
         >
           BERECHNEN
         </button>

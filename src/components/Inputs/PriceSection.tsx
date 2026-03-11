@@ -9,7 +9,7 @@ interface Props {
 
 export default function PriceSection({ inputs, onChange }: Props) {
   return (
-    <SectionCard title="Preise & Vergleich" variant="bordered">
+    <SectionCard title="Preise & Vergleich" variant="blue">
       <InputField
         label="Strompreis (€/kWh)"
         value={inputs.preisStrom}
